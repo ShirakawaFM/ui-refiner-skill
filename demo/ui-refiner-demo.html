@@ -3,85 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>精修前 / 精修后</title>
+<title>同一功能 · 两种 UI — ui-refiner 精修对比</title>
 <style>
-:root{color-scheme:light;--page:#F4F2EE;--surface:#fff;--surface-2:#F5F3EF;--surface-3:#EAE7E1;--ink:#16151B;--ink-2:#57535F;--ink-3:#8E8A97;--line:rgba(22,21,27,.09);--line-2:rgba(22,21,27,.17);--accent:#5B4BD6;--accent-ink:#fff;--accent-soft:rgba(91,75,214,.10);--mint:#0F9C72;--shadow:rgba(40,30,80,.12);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.45,.64,1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0A0B10;--surface:#14151D;--surface-2:#1B1C26;--surface-3:#252632;--ink:#F4F0E8;--ink-2:rgba(244,240,232,.68);--ink-3:rgba(244,240,232,.44);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);--accent:#A898F5;--accent-ink:#0B0C12;--accent-soft:rgba(168,152,245,.14);--mint:#7EE8C0;--shadow:rgba(0,0,0,.45)}}
-:root[data-theme=dark]{color-scheme:dark;--page:#0A0B10;--surface:#14151D;--surface-2:#1B1C26;--surface-3:#252632;--ink:#F4F0E8;--ink-2:rgba(244,240,232,.68);--ink-3:rgba(244,240,232,.44);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);--accent:#A898F5;--accent-ink:#0B0C12;--accent-soft:rgba(168,152,245,.14);--mint:#7EE8C0;--shadow:rgba(0,0,0,.45)}
+/* ============ 全局 chrome（不属于被对比页面）============ */
+:root{color-scheme:light;--page:#F4F2EE;--surface:#fff;--surface-2:#F5F3EF;--ink:#16151B;--ink-2:#57535F;--ink-3:#8E8A97;--line:rgba(22,21,27,.09);--line-2:rgba(22,21,27,.17);--accent:#5B4BD6;--accent-ink:#fff;--accent-soft:rgba(91,75,214,.10);--mint:#0F9C72;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.45,.64,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0A0B10;--surface:#14151D;--surface-2:#1B1C26;--ink:#F4F0E8;--ink-2:rgba(244,240,232,.68);--ink-3:rgba(244,240,232,.44);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);--accent:#A898F5;--accent-ink:#0B0C12;--accent-soft:rgba(168,152,245,.14);--mint:#7EE8C0}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0A0B10;--surface:#14151D;--surface-2:#1B1C26;--ink:#F4F0E8;--ink-2:rgba(244,240,232,.68);--ink-3:rgba(244,240,232,.44);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);--accent:#A898F5;--accent-ink:#0B0C12;--accent-soft:rgba(168,152,245,.14);--mint:#7EE8C0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s var(--ease)}
-.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 56px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.bar h1{font-size:16px;font-weight:700;letter-spacing:-.01em;margin:0}
-.bar .sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1300px;margin:0 auto;padding:26px 24px 56px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.bar h1{font-size:17px;font-weight:750;letter-spacing:-.02em;margin:0}
+.bar .sub{font-size:12px;color:var(--ink-3);margin-top:3px;max-width:760px}
 .btn{border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 13px;font-size:12px;cursor:pointer;font-family:inherit}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sync-note{font-size:11.5px;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:7px 11px;margin:12px 0 18px;display:inline-flex;align-items:center;gap:7px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.panel{border:1px solid var(--line-2);border-radius:16px;overflow:hidden}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line-2);border-radius:16px;overflow:hidden;min-width:0}
 .plabel{padding:10px 15px;font-size:12px;font-weight:700;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .before .plabel{background:#211a3d;color:#e8dcff}
 .after .plabel{background:var(--surface-2);color:var(--ink)}
 .plabel .tag{font-size:10px;font-weight:600;opacity:.75}
-.frame{padding:24px;min-height:600px}
+.frame{padding:26px;min-height:660px}
 
+/* ================= 修改前：AI 味 UI ================= */
 .before .frame{background:linear-gradient(150deg,#2b1b6b 0%,#1b2a7a 48%,#123f8c 100%);position:relative;overflow:hidden;color:#fff}
-.before .frame::before,.before .frame::after{content:"";position:absolute;border-radius:50%;filter:blur(48px);opacity:.75}
+.before .frame::before,.before .frame::after{content:"";position:absolute;border-radius:50%;filter:blur(48px);opacity:.75;pointer-events:none}
 .before .frame::before{width:260px;height:260px;background:#8b5cf6;top:-60px;right:-40px}
 .before .frame::after{width:220px;height:220px;background:#3b82f6;bottom:40px;left:-70px}
 .before .frame>*{position:relative;z-index:1}
 .b-emoji{font-size:26px}
 .b-title{font-size:27px;font-weight:800;margin:8px 0;background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.b-sub{font-size:13px;color:#c7d2fe;margin-bottom:18px}
-.b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px}
-.b-card{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:16px 12px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.35)}
-.b-icon{width:44px;height:44px;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;font-size:20px;background:linear-gradient(140deg,#f472b6,#a78bfa);box-shadow:0 8px 22px rgba(167,139,250,.6)}
-.b-card h4{font-size:13px;margin:0 0 4px}
-.b-card p{font-size:10.5px;color:#c7d2fe;line-height:1.5}
+.b-sub{font-size:13px;color:#c7d2fe;margin-bottom:16px}
+.b-cycle{display:inline-flex;gap:6px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;margin-bottom:18px}
+.b-cycle button{border:0;border-radius:999px;padding:7px 15px;font-size:11.5px;font-family:inherit;cursor:pointer;background:transparent;color:#dbeafe;font-weight:600}
+.b-cycle button.on{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.65)}
+.b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.b-card{position:relative;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:15px 11px;text-align:center;cursor:pointer;font-family:inherit;color:#fff;transition:transform .2s,box-shadow .2s}
+.b-card:hover{transform:translateY(-3px)}
+.b-card:active{transform:scale(.98)}
+.b-card.on{box-shadow:0 0 0 3px #a78bfa,0 12px 34px rgba(0,0,0,.35)}
 .b-new{display:inline-block;font-size:9px;background:#f472b6;color:#fff;border-radius:999px;padding:2px 7px;margin-bottom:6px}
-.b-cta{display:inline-block;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;border:0;border-radius:999px;padding:12px 30px;font-size:13px;font-weight:700;box-shadow:0 8px 30px rgba(124,58,237,.7)}
-.b-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#a7f3d0;margin-top:16px}
-.b-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 1.3s infinite}
+.b-icon{width:42px;height:42px;border-radius:14px;margin:0 auto 9px;display:grid;place-items:center;font-size:19px;background:linear-gradient(140deg,#f472b6,#a78bfa);box-shadow:0 8px 22px rgba(167,139,250,.6)}
+.b-card h4{font-size:13px;margin:0 0 2px}
+.b-card .b-en{font-size:9px;color:#c4b5fd;letter-spacing:.08em;margin-bottom:6px}
+.b-price{font-size:20px;font-weight:800;margin:6px 0 1px;font-variant-numeric:tabular-nums}
+.b-subprice{font-size:9.5px;color:#c7d2fe;min-height:14px}
+.b-feats{list-style:none;margin:9px 0 0;padding:0;font-size:10px;color:#e0e7ff;line-height:1.7;text-align:left}
+.b-feats li::before{content:"✨ ";opacity:.8}
+.b-cta{display:block;width:100%;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;border:0;border-radius:999px;padding:13px 20px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 8px 30px rgba(124,58,237,.7);transition:filter .2s}
+.b-cta:hover{filter:brightness(1.12)}
+.b-cta:disabled{cursor:not-allowed;opacity:.8}
+.b-total{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;color:#a7f3d0;margin-top:14px}
+.b-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 1.3s infinite;flex:none}
+.b-total b{color:#fff;font-variant-numeric:tabular-nums}
 @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-1px;margin-right:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
 
+/* ================= 修改后：精修 UI ================= */
 .after .frame{background:var(--page);color:var(--ink)}
 .a-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
 .a-title{font-size:25px;line-height:1.22;letter-spacing:-.03em;font-weight:750;margin:7px 0 8px}
-.a-lead{font-size:13px;color:var(--ink-2);max-width:460px;margin-bottom:20px}
-.a-stat{display:flex;gap:26px;margin-bottom:22px}
-.a-stat .n{font-size:22px;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.a-stat .l{font-size:11px;color:var(--ink-3);margin-top:1px}
-.a-cta{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 22px;font-size:13px;font-weight:650;cursor:pointer;font-family:inherit;transition:transform .25s var(--spring),filter .2s var(--ease)}
+.a-lead{font-size:13px;color:var(--ink-2);max-width:480px;margin-bottom:18px}
+.a-cycle{display:inline-flex;gap:3px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:3px;margin-bottom:18px}
+.a-cycle button{border:0;border-radius:7px;padding:7px 14px;font-size:11.5px;font-family:inherit;cursor:pointer;background:transparent;color:var(--ink-2);font-weight:600;transition:background .2s,color .2s}
+.a-cycle button:hover{color:var(--ink)}
+.a-cycle button.on{background:var(--accent);color:var(--accent-ink)}
+.a-cycle button:focus-visible,.a-plan:focus-visible,.a-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.a-save{font-size:9.5px;opacity:.75;margin-left:3px}
+.a-grp{display:flex;flex-direction:column;gap:9px;position:relative;max-width:520px}
+.a-plan{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 15px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;box-shadow:0 0 0 1px var(--line);cursor:pointer;font-family:inherit;transition:box-shadow .25s var(--ease),transform .3s var(--spring)}
+.a-plan:hover{box-shadow:0 0 0 1px var(--line-2)}
+.a-plan:active{transform:scale(.992)}
+.a-plan.on{box-shadow:0 0 0 2px var(--accent),0 14px 28px -20px var(--accent)}
+.a-dot{position:relative;width:19px;height:19px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2);margin-top:2px;transition:box-shadow .25s}
+.a-dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .4s var(--spring)}
+.a-plan.on .a-dot{box-shadow:inset 0 0 0 2px var(--accent)}
+.a-plan.on .a-dot::after{transform:scale(1)}
+.a-main{flex:1;min-width:0}
+.a-main b{font-size:14px;font-weight:750;letter-spacing:-.01em}
+.a-plan.on .a-main b{color:var(--accent)}
+.a-desc{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.a-feats{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px 12px}
+.a-feats li{font-size:11px;color:var(--ink-2);position:relative;padding-left:12px}
+.a-feats li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--mint)}
+.a-price{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.a-price b{display:block;font-size:16px;font-weight:750;letter-spacing:-.02em}
+.a-price small{font-size:10px;color:var(--ink-3)}
+.a-plan.on .a-price b{color:var(--ink)}
+.a-cta{margin-top:16px;width:100%;max-width:520px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;font-size:13px;font-weight:650;font-family:inherit;cursor:pointer;transition:filter .2s,transform .2s var(--spring)}
 .a-cta:hover{filter:brightness(1.08)}
-.a-cta:active{transform:scale(.96)}
-.a-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.a-cta.success{background:var(--mint)}
-.a-divider{height:1px;background:var(--line);margin:22px 0}
-.a-label{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase}
-.u015{position:relative;width:100%;max-width:400px}
-.u015-grp{position:relative;display:flex;flex-direction:column;gap:10px}
-.u015-frame{position:absolute;left:0;right:0;top:0;height:0;border-radius:14px;pointer-events:none;box-shadow:0 0 0 2px var(--accent),0 14px 28px -18px color-mix(in srgb,var(--accent) 60%,transparent);transition:top .55s var(--spring),height .55s var(--spring)}
-.u015-opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;border:0;border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;box-shadow:0 0 0 1px var(--line);transition:transform .4s var(--spring),box-shadow .3s var(--ease);cursor:pointer;font-family:inherit}
-.u015-opt:hover{box-shadow:0 0 0 1px var(--line-2)}
-.u015-opt:active{transform:scale(.985)}
-.u015-opt:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.u015-dot{position:relative;width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2);transition:box-shadow .3s var(--ease)}
-.u015-dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .45s var(--spring)}
-.u015-opt[aria-checked=true] .u015-dot{box-shadow:inset 0 0 0 2px var(--accent)}
-.u015-opt[aria-checked=true] .u015-dot::after{transform:scale(1)}
-.u015-ic{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--g)}
-.u015-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.u015-txt{flex:1;min-width:0}
-.u015-txt b{font-size:14px;font-weight:700;letter-spacing:-.01em}
-.u015-txt small{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3)}
-.u015-price{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-3);transition:color .35s var(--ease)}
-.u015-price b{display:block;font-size:15px;font-weight:750;letter-spacing:-.02em}
-.u015-price small{font-size:10.5px}
-.u015-opt[aria-checked=true] .u015-price{color:var(--ink)}
-.u015-cta{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0;font-size:12px;color:var(--ink-2)}
-.u015-cta b{color:var(--ink);font-variant-numeric:tabular-nums}
-.attrib{font-size:9.5px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+.a-cta:active{transform:scale(.985)}
+.a-cta:disabled{cursor:not-allowed}
+.a-cta.done{background:var(--mint)}
+.a-total{margin-top:12px;font-size:11.5px;color:var(--ink-2);max-width:520px;display:flex;align-items:center;gap:7px}
+.a-total .pip{width:6px;height:6px;border-radius:50%;background:var(--mint);flex:none}
+.a-total b{color:var(--ink);font-variant-numeric:tabular-nums}
+.attrib{font-size:9.5px;color:var(--ink-3);margin-top:14px;line-height:1.5;max-width:520px}
 @media(prefers-reduced-motion:reduce){*{animation:.001ms!important;transition:.001ms!important}}
 </style>
 </head>
@@ -89,67 +110,106 @@ body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,
 <div class="wrap">
 
 <div class="bar">
-  <div><h1>精修前 / 精修后</h1><div class="sub">同一张页面，两个版本 · 点击右上角切换明暗主题</div></div>
+  <div>
+    <h1>同一功能 · 两种 UI</h1>
+    <div class="sub">左右两版共享<strong>同一份数据</strong>与<strong>同一套逻辑</strong>：周期切换、方案选择、实时价格、订阅状态流转、键盘操作全部一致 —— 唯一区别是 UI 设计。操作任一侧，另一侧会同步。</div>
+  </div>
   <button class="btn" id="themeBtn" aria-label="切换明暗主题">◐ 切换明暗主题</button>
 </div>
+<div class="sync-note"><span>◆</span> 试试：切换「年付」看两版价格同步变化 · 用方向键选方案 · 点订阅看 loading → success 同步流转</div>
 
 <div class="grid">
 
+<!-- ============ 左：修改前（AI 味 UI）============ -->
 <div class="panel before">
-  <div class="plabel"><span>修改前 · 默认 AI 生成</span><span class="tag">紫蓝渐变 / 三等宽卡片 / Emoji 徽章 / 发光</span></div>
+  <div class="plabel"><span>修改前 · 默认 AI 生成</span><span class="tag">紫蓝渐变 / 三等宽卡片 / New✨ / 发光</span></div>
   <div class="frame">
     <div class="b-emoji">🚀</div>
     <div class="b-title">Welcome to AI SuperHub!</div>
     <p class="b-sub">Manage all your AI models with magic! ✨</p>
-    <div class="b-grid">
-      <div class="b-card"><span class="b-new">New ✨</span><div class="b-icon">💡</div><h4>Smart Insights</h4><p>Empower your workflow with cutting-edge AI capabilities.</p></div>
-      <div class="b-card"><span class="b-new">New ✨</span><div class="b-icon">⚡</div><h4>Lightning Fast</h4><p>Unlock the power of next-generation performance.</p></div>
-      <div class="b-card"><span class="b-new">New ✨</span><div class="b-icon">🎯</div><h4>Seamless Sync</h4><p>Transform the way you collaborate and create.</p></div>
+
+    <div class="b-cycle" role="radiogroup" aria-label="计费周期">
+      <button type="button" role="radio" data-cycle="month">月付</button>
+      <button type="button" role="radio" data-cycle="year">年付 · 省20%</button>
     </div>
-    <button class="b-cta">Get Started Now →</button>
-    <div class="b-live"><span class="b-dot"></span> All systems operational · 99.9% uptime</div>
+
+    <div class="b-grid">
+      <button type="button" class="b-card" role="radio" data-plan="0">
+        <span class="b-new">New ✨</span>
+        <div class="b-icon">💡</div>
+        <h4 data-name>免费版</h4>
+        <div class="b-en" data-en>FREE</div>
+        <div class="b-price" data-price>¥0</div>
+        <div class="b-subprice" data-subprice>永久免费</div>
+        <ul class="b-feats" data-feats></ul>
+      </button>
+      <button type="button" class="b-card" role="radio" data-plan="1">
+        <span class="b-new">New ✨</span>
+        <div class="b-icon">⚡</div>
+        <h4 data-name>专业版</h4>
+        <div class="b-en" data-en>PRO</div>
+        <div class="b-price" data-price>¥98</div>
+        <div class="b-subprice" data-subprice>/ 月</div>
+        <ul class="b-feats" data-feats></ul>
+      </button>
+      <button type="button" class="b-card" role="radio" data-plan="2">
+        <span class="b-new">New ✨</span>
+        <div class="b-icon">🎯</div>
+        <h4 data-name>团队版</h4>
+        <div class="b-en" data-en>TEAM</div>
+        <div class="b-price" data-price>¥248</div>
+        <div class="b-subprice" data-subprice>/ 月</div>
+        <ul class="b-feats" data-feats></ul>
+      </button>
+    </div>
+
+    <button type="button" class="b-cta" data-cta
+            data-label="Get Started Now →" data-loading="Processing…" data-success="✓ Subscribed!">Get Started Now →</button>
+    <div class="b-total"><span class="b-dot"></span><span data-total></span></div>
   </div>
 </div>
 
+<!-- ============ 右：修改后（精修 UI）============ -->
 <div class="panel after">
-  <div class="plabel"><span>修改后 · ui-refiner 精修</span><span class="tag">设计系统定调 / 真实组件移植 / 六态 / 双主题</span></div>
+  <div class="plabel"><span>修改后 · ui-refiner 精修</span><span class="tag">设计系统定调 / 组件 #015 / 六态 / 明暗双主题</span></div>
   <div class="frame">
-    <div class="a-eyebrow">模型控制台 / 概览</div>
-    <h2 class="a-title">12 个模型的价格与额度，<br>收进一张表</h2>
-    <p class="a-lead">切换方案即刻看到月费变化，无需刷新。数据来自账户实时用量。</p>
-    <div class="a-stat">
-      <div><div class="n">12</div><div class="l">接入模型</div></div>
-      <div><div class="n">¥ 348</div><div class="l">本月支出</div></div>
-      <div><div class="n">84%</div><div class="l">额度可用</div></div>
+    <div class="a-eyebrow">模型控制台 / 订阅</div>
+    <h2 class="a-title">12 个模型，三档订阅，<br>价格清清楚楚</h2>
+    <p class="a-lead">切换周期即刻看到月均价格，选中方案后一键订阅。数据与操作与左侧完全相同。</p>
+
+    <div class="a-cycle" role="radiogroup" aria-label="计费周期">
+      <button type="button" role="radio" data-cycle="month">按月付</button>
+      <button type="button" role="radio" data-cycle="year">按年付<span class="a-save">省 20%</span></button>
     </div>
-    <button class="a-cta" id="primaryCta">查看用量明细</button>
-    <div class="a-divider"></div>
-    <div class="a-label">选择方案 · 组件 #015</div>
-    <div class="ux u015" id="planDemo">
-      <div class="u015-grp" role="radiogroup" aria-label="方案">
-        <span class="u015-frame" aria-hidden="true"></span>
-        <button class="u015-opt" type="button" role="radio" aria-checked="false" data-p="0" data-name="个人版">
-          <span class="u015-dot" aria-hidden="true"></span>
-          <span class="u015-ic" style="--g:linear-gradient(140deg,#B5B2BD,#8E8A97)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>
-          <span class="u015-txt"><b>个人版</b><small>最多 3 个项目</small></span>
-          <span class="u015-price"><b>免费</b><small>&nbsp;</small></span>
-        </button>
-        <button class="u015-opt" type="button" role="radio" aria-checked="true" data-p="98" data-name="专业版">
-          <span class="u015-dot" aria-hidden="true"></span>
-          <span class="u015-ic" style="--g:linear-gradient(140deg,#8B6CFF,#5B8CFF)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></span>
-          <span class="u015-txt"><b>专业版</b><small>不限项目 · 版本历史</small></span>
-          <span class="u015-price"><b>¥98</b><small>/ 月</small></span>
-        </button>
-        <button class="u015-opt" type="button" role="radio" aria-checked="false" data-p="248" data-name="团队版">
-          <span class="u015-dot" aria-hidden="true"></span>
-          <span class="u015-ic" style="--g:linear-gradient(140deg,#22C3A6,#0EA5E9)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 15c2.6-.3 5 .9 6 4"/></svg></span>
-          <span class="u015-txt"><b>团队版</b><small>10 成员 · 角色管理</small></span>
-          <span class="u015-price"><b>¥248</b><small>/ 月</small></span>
-        </button>
-      </div>
-      <p class="u015-cta" aria-live="polite"><span class="u015-sel">专业版</span><b class="u015-sum">¥98 / 月</b></p>
+
+    <div class="a-grp" role="radiogroup" aria-label="订阅方案">
+      <button type="button" class="a-plan" role="radio" data-plan="0">
+        <span class="a-dot" aria-hidden="true"></span>
+        <span class="a-main"><b data-name>免费版</b><span class="a-desc" data-desc>适合个人试用</span>
+          <ul class="a-feats" data-feats></ul>
+        </span>
+        <span class="a-price"><b data-price>¥0</b><small data-subprice>永久免费</small></span>
+      </button>
+      <button type="button" class="a-plan" role="radio" data-plan="1">
+        <span class="a-dot" aria-hidden="true"></span>
+        <span class="a-main"><b data-name>专业版</b><span class="a-desc" data-desc>适合高频创作者</span>
+          <ul class="a-feats" data-feats></ul>
+        </span>
+        <span class="a-price"><b data-price>¥98</b><small data-subprice>/ 月</small></span>
+      </button>
+      <button type="button" class="a-plan" role="radio" data-plan="2">
+        <span class="a-dot" aria-hidden="true"></span>
+        <span class="a-main"><b data-name>团队版</b><span class="a-desc" data-desc>适合协作团队</span>
+          <ul class="a-feats" data-feats></ul>
+        </span>
+        <span class="a-price"><b data-price>¥248</b><small data-subprice>/ 月</small></span>
+      </button>
     </div>
-    <p class="attrib">组件来源：Lucian UX/UI Prompt #015 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#015 — 已改自适应尺寸、本地化文案、映射主题 token。</p>
+
+    <button type="button" class="a-cta" data-cta
+            data-label="确认订阅" data-loading="处理中…" data-success="✓ 订阅成功">确认订阅</button>
+    <div class="a-total"><span class="pip"></span><span data-total></span></div>
+    <p class="attrib">方案选择交互基于 Lucian UX/UI Prompt #015 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#015 — 已扩展功能列表、改自适应尺寸、本地化文案、映射主题 token。</p>
   </div>
 </div>
 
@@ -157,50 +217,139 @@ body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,
 </div>
 
 <script>
-(function(){
-  var btn=document.getElementById('themeBtn'),root=document.documentElement;
-  btn.addEventListener('click',function(){
-    var cur=root.getAttribute('data-theme');
-    var dark=cur==='dark'||(!cur&&window.matchMedia('(prefers-color-scheme:dark)').matches);
-    root.setAttribute('data-theme',dark?'light':'dark');
-    btn.textContent=dark?'◑ 切到暗色':'◐ 切到亮色';
+/* ============ 唯一数据源（两版共用）============ */
+var PLANS = [
+  { name:'免费版', en:'FREE', desc:'适合个人试用', monthly:0, yearly:0,
+    feats:['3 个项目','基础模型','社区支持'] },
+  { name:'专业版', en:'PRO', desc:'适合高频创作者', monthly:98, yearly:78,
+    feats:['不限项目','全部 12 个模型','版本历史','优先队列'] },
+  { name:'团队版', en:'TEAM', desc:'适合协作团队', monthly:248, yearly:198,
+    feats:['10 个成员','角色与权限','SSO 单点登录','专属支持'] }
+];
+
+/* ============ 唯一状态（两版共用）============ */
+var state = { cycle:'month', selected:1, phase:'idle' };
+
+function money(n){ return n===0 ? '¥0' : '¥'+n; }
+function annual(n){ return '¥'+(n*12)+' / 年'; }
+function plan(){ return PLANS[state.selected]; }
+function price(){ return plan()[state.cycle]; }
+
+/* ============ 初始化：把同一份数据注入两版卡片 ============ */
+document.querySelectorAll('[data-plan]').forEach(function(card){
+  var i = +card.getAttribute('data-plan');
+  var p = PLANS[i];
+  card.querySelector('[data-name]').textContent = p.name;
+  var en = card.querySelector('[data-en]'); if(en) en.textContent = p.en;
+  var d = card.querySelector('[data-desc]'); if(d) d.textContent = p.desc;
+  var feats = card.querySelector('[data-feats]');
+  if(feats) feats.innerHTML = p.feats.map(function(f){return '<li>'+f+'</li>';}).join('');
+});
+
+/* ============ 唯一渲染函数（两版共用）============ */
+function render(){
+  // 周期按钮
+  document.querySelectorAll('[data-cycle]').forEach(function(b){
+    var on = b.getAttribute('data-cycle') === state.cycle;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-checked', String(on));
+    b.tabIndex = on ? 0 : -1;
   });
-})();
-(function(){
-  var root=document.getElementById('planDemo');
-  var opts=[].slice.call(root.querySelectorAll('.u015-opt'));
-  var frame=root.querySelector('.u015-frame'),sel=root.querySelector('.u015-sel'),sum=root.querySelector('.u015-sum');
-  function place(o){frame.style.top=o.offsetTop+'px';frame.style.height=o.offsetHeight+'px';}
-  function choose(o,focus){
-    opts.forEach(function(x){var on=x===o;x.setAttribute('aria-checked',String(on));x.tabIndex=on?0:-1;});
-    place(o);
-    var p=+o.dataset.p;
-    sel.textContent=o.dataset.name;
-    sum.textContent=p?'¥'+p+' / 月':'免费';
-    if(focus)o.focus();
-  }
-  opts.forEach(function(o,i){
-    o.addEventListener('click',function(){choose(o);});
-    o.addEventListener('keydown',function(e){
-      var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;
-      if(d){e.preventDefault();choose(opts[(i+d+opts.length)%opts.length],true);}
-    });
+  // 方案卡
+  document.querySelectorAll('[data-plan]').forEach(function(c){
+    var i = +c.getAttribute('data-plan');
+    var on = i === state.selected;
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-checked', String(on));
+    c.tabIndex = on ? 0 : -1;
+    var pr = c.querySelector('[data-price]');
+    var sub = c.querySelector('[data-subprice]');
+    if(pr) pr.textContent = money(PLANS[i][state.cycle]);
+    if(sub){
+      if(PLANS[i][state.cycle]===0) sub.textContent = '永久免费';
+      else if(state.cycle==='year') sub.textContent = annual(PLANS[i].yearly);
+      else sub.textContent = '/ 月';
+    }
   });
-  frame.style.transition='none';choose(opts[1]);
-  requestAnimationFrame(function(){requestAnimationFrame(function(){frame.style.transition='';});});
-  window.addEventListener('resize',function(){place(root.querySelector('[aria-checked="true"]'));});
-})();
-(function(){
-  var b=document.getElementById('primaryCta');
-  b.addEventListener('click',function(){
-    if(b.dataset.busy)return;
-    b.dataset.busy='1';b.textContent='加载中…';
-    setTimeout(function(){
-      b.classList.add('success');b.textContent='✓ 已打开用量明细';
-      setTimeout(function(){b.classList.remove('success');b.textContent='查看用量明细';delete b.dataset.busy;},1800);
-    },900);
+  // 合计（两版各一处，文案不同由 data-total 容器自己决定前缀，这里给相同数值）
+  document.querySelectorAll('[data-total]').forEach(function(el){
+    var p = plan(), pr = price();
+    var base = '已选 ' + p.name + ' · ' + money(pr) +
+      (state.cycle==='year' ? ' /月（年付 '+annual(p.yearly)+'）' : ' /月');
+    el.innerHTML = el.parentElement.classList.contains('b-total')
+      ? '<b>'+base+'</b>'
+      : '<span style="font-variant-numeric:tabular-nums">'+base+'</span>';
   });
-})();
+  // 订阅按钮（状态流转由 data-label/loading/success 定义，两版文案各自不同）
+  document.querySelectorAll('[data-cta]').forEach(function(b){
+    var ph = state.phase;
+    b.classList.toggle('done', ph==='success');
+    if(ph==='loading'){
+      b.disabled = true;
+      b.innerHTML = '<span class="spin"></span>' + b.getAttribute('data-loading');
+    } else if(ph==='success'){
+      b.disabled = true;
+      b.textContent = b.getAttribute('data-success');
+    } else {
+      b.disabled = false;
+      b.textContent = b.getAttribute('data-label');
+    }
+  });
+}
+
+/* ============ 交互（两版都绑定到同一状态）============ */
+// 周期切换
+document.querySelectorAll('[data-cycle]').forEach(function(b){
+  b.addEventListener('click', function(){ state.cycle = b.getAttribute('data-cycle'); render(); });
+  b.addEventListener('keydown', function(e){
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      state.cycle = state.cycle==='month' ? 'year' : 'month';
+      render();
+      var target = b.parentElement.querySelector('[data-cycle="'+state.cycle+'"]');
+      if(target) target.focus();
+    }
+  });
+});
+// 方案选择
+var cards = [].slice.call(document.querySelectorAll('[data-plan]'));
+cards.forEach(function(c){
+  var i = +c.getAttribute('data-plan');
+  c.addEventListener('click', function(){ state.selected = i; render(); });
+  c.addEventListener('keydown', function(e){
+    var d = (e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;
+    if(d){
+      e.preventDefault();
+      state.selected = (i+d+PLANS.length)%PLANS.length;
+      render();
+      var target = c.parentElement.querySelector('[data-plan="'+state.selected+'"]');
+      if(target) target.focus();
+    }
+  });
+});
+// 订阅按钮：loading → success → idle（同一计时器驱动两版同步）
+var ctaTimer;
+document.querySelectorAll('[data-cta]').forEach(function(b){
+  b.addEventListener('click', function(){
+    if(state.phase!=='idle') return;
+    state.phase = 'loading'; render();
+    clearTimeout(ctaTimer);
+    ctaTimer = setTimeout(function(){
+      state.phase = 'success'; render();
+      ctaTimer = setTimeout(function(){ state.phase = 'idle'; render(); }, 1800);
+    }, 900);
+  });
+});
+// 主题切换（仅作用于精修版所在的全局 token；AI 版渐变固定，本身也是 UI 差异）
+var themeBtn = document.getElementById('themeBtn'), root = document.documentElement;
+themeBtn.addEventListener('click', function(){
+  var cur = root.getAttribute('data-theme');
+  var dark = cur==='dark' || (!cur && window.matchMedia('(prefers-color-scheme:dark)').matches);
+  root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  themeBtn.textContent = dark ? '◑ 切到暗色' : '◐ 切到亮色';
+});
+
+render();
 </script>
 </body>
 </html>
