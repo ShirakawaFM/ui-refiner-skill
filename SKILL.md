@@ -1,0 +1,138 @@
+---
+name: ui-refiner
+description: 精修 AI 生成的页面并完善任务交付，并在首次编写任何 UI 页面时主动套用全部规则（无需用户先提出不满）。当用户要"写页面/做网页/做个网站/做个 landing page/写个前端/做个界面"，或说"页面太土/一眼AI/蓝紫塑料味/没设计感/不好看"、"加点动效"、"洗掉AI味"、"完善一下"、"收尾"、"检查有没有做完"时使用；也用于从 480 个现成交互组件库中检索、下载并移植组件（登录、按钮、定价、表单、图表、空状态、滚动动效等）；还用于任何任务开工前的构思、搜索 GitHub 相似项目、询问用户是否复用现成方案，以及用 video-digest 读取 B 站/抖音/YouTube/本地视频内容、参考 dsh-claude-preset 的执行效率实践。整合多路资源：480 组件库做零件，17 个开源库做定调与验收，GitHub 先例与 mattpocock 工程纪律做前置复用，agent 预设做提速省 token，video-digest 做视频资料获取。This skill should be used proactively whenever any UI page is first created, as well as for refining UI quality, removing AI-looking slop, completing and verifying a task, checking for existing solutions, or digesting videos.
+agent_created: true
+---
+
+# UI 精修师（ui-refiner）
+
+## 概述
+
+把"能用但粗糙"的页面打磨成"能交付"的成品，并把任务从"做完了"推进到"可交付"。
+
+内建三路互补能力：
+- **前置层** — 开工前先构思、去 GitHub 找相似先例、一次问到位，避免重造轮子和反复打扰用户（mattpocock 工程纪律 + GitHub 学霸大脑）。
+- **零件层** — 480 个免费交互组件（Lucian UX/UI Prompt，MIT），中文检索、离线目录、在线下载源码，直接移植。
+- **规矩层** — 反"塑料味"清单、设计系统定调、17 库工具链地图、浏览器验收，解决"一眼 AI"的病根。
+
+四大工作流：任务前置（工作流零）→ 组件检索 → UI 精修 → 任务完善。下载走 mirrors.md 的镜像备份策略，保证国内速度。
+
+## 最重要：主动套用，不等用户提出
+
+**本 skill 的规则是默认行为，不是等用户抱怨"太土"才启动的补救措施。**
+首次写任何 UI 页面，就必须主动、完整地在开工前套用本 skill 的规则，无需用户先提出任何不满或要求。用户说"帮我写个页面"就已经触发，不要傻等到他说"页面太土"才想起定调和反 slop。
+
+首次写 UI 的强制动作（不用问用户，直接做）：
+1. 工作流零：内部构思 + 搜相似先例（发现相似仍需询问用户，这是唯一的例外）
+2. 设计系统定调：先产出 7 项写进 `DESIGN.md`（工作流二第 2 步）
+3. 反 slop 清单：把 `anti-slop.md` 的信号当作开工红线，从第一行代码就避开（不要等写完再改）
+4. 组件库优先：需要控件/区块时先查 480 组件库，别手写廉价按钮
+5. 六态齐全：hover/focus/loading/success/error/disabled 从设计阶段就纳入
+6. 交付前验收：浏览器截图 + 五层验证
+
+区别只在：用户主动要求精修时是"返工模式"，首次写 UI 时是"预防模式"——规则相同，时机提前。
+
+## 触发判断
+
+| 用户说法 | 走哪条流程 |
+| --- | --- |
+| "写个页面 / 做网页 / 做个网站 / landing page / 写个前端 / 做个界面" | **首次写 UI：主动套用全部规则（预防模式）**，见上节 |
+| "页面太土 / 一眼AI / 蓝紫塑料味 / 没设计感 / 洗掉AI味" | UI 精修（返工模式：先反 slop 诊断，再定调） |
+| "加点动效 / 按钮太廉价 / 登录页高级点" | UI 精修（优先组件库换零件） |
+| "用 480 组件 / 抄个组件 / 找个 XX 组件" | 组件库检索 |
+| "完善一下 / 收尾 / 检查有没有做完 / 交付" | 任务完善 |
+| "看这个视频 / 读这个 B 站/抖音链接" | 工作流零第 1 步用 video-digest 获取资料 |
+| 两者都提 | 任务完善（需求+功能）→ UI 精修 → 回归 |
+| 任何新任务开工前 | 先跑工作流零（前置：构思→搜先例→一次问到位） |
+
+## 核心原则：先定调，后零件，再验收
+
+AI 页面的"塑料味"病根是**分布收敛**——需求模糊时模型坍缩回训练语料的高频均值解（紫蓝渐变 + 居中标题 + 三等宽卡片）。喊"高级点"只会开大渐变和阴影。所以顺序必须是：
+
+1. **定调** → 先建设计系统，把模糊形容词变成精确 token 与约束（`design-system.md`）
+2. **诊断** → 逐项找出 slop 信号（`anti-slop.md`）
+3. **换零件** → 用组件库替换高影响部件（`component-library.md` + `scripts/lucian.py`）
+4. **验收** → 真浏览器截图 + 反模式复查（`anti-slop.md` 检测器 + Playwright）
+
+先结构后装饰，先状态后动效。一次只换 3–5 个高影响部件，全量替换会破坏原有逻辑。
+
+## 工作流零：任务前置（任何任务开工前，最先执行）
+
+详见 `references/preflight.md` 与 `references/engineering-discipline.md`。
+核心：太阳底下没有新鲜事，先找先例再动手；前人栽树就必须问用户要不要乘凉。
+
+1. **内部构思** — 不输出给用户。想清目标/边界/关键决策点/中英文搜索词/成功标准。
+2. **搜相似先例（技能商店优先）** — **动手前先看有没有更方便的现成 skill**：先 `skillhub search <关键词>`（已装 2026.8.5，优先源），无匹配再查 GitHub 连接器/网络。发现现成 skill 必须询问用户是否用/是否装，同意才 `skillhub install <slug> --dir ~/.workbuddy/skills/`（必须带 --dir），不擅自装。按"完全匹配/部分匹配/无匹配"判断；按星标+更新时间+license+中文支持筛选；注意 CC BY-NC 等非商用许可。下载走 `mirrors.md`，看视频走 `video-digest.md`。
+3. **一次性询问（硬性）** — 只要发现相似项目或现成 skill，必须告诉用户并询问。一条消息问全：① 找到什么（来源/版本/作用/风险）② 用现成的/借鉴自己写/从头做 ③ 借鉴范围 ④ 技术栈与交付形式 ⑤ 范围边界 ⑥ 推荐默认值。禁止挤牙膏式一问一答，禁止瞒着不报，禁止未经询问整段搬别人代码或擅自安装。
+4. **按回答执行** — 用现成则核对 license 保留署名做最小改造；借鉴则走工程纪律小步落地；从头做也要吸收其 issue 教训。
+5. **执行铁律** — 同一问题 2 次尝试无进展立即换思路，仍不行如实报告；只在三种情况回头问用户（新先例影响方向 / 超出已问范围的拍板 / 两次换路仍失败），其余用默认值往下走。
+
+## 工作流一：组件库检索（零件层）
+
+脚本：`scripts/lucian.py`（零依赖，Python 3.7+）。细节见 `references/component-library.md`。
+
+```bash
+python scripts/lucian.py cats                          # 27 个分类
+python scripts/lucian.py search 按钮 --limit 8         # 中文检索（离线可用）
+python scripts/lucian.py search 登录 --cat sign-in-sign-up
+python scripts/lucian.py show 401                      # 看元数据
+python scripts/lucian.py get 401 --out ./google-login.html
+python scripts/lucian.py tokens --out ./ux-tokens.css  # 主题变量
+python scripts/lucian.py fetch 401 402 --out ./components
+```
+
+编号：401–480 生产就绪核心件 · 201–400 网站区块与动效 · 001–200 界面部件与工作屏。
+本地目录 `assets/catalog-en.tsv` 离线可直接 grep；下载源码才需联网。
+
+## 工作流二：UI 精修
+
+> 预防模式（首次写 UI）：跳过"诊断已有页面"，直接把下面的规则当开工红线，从第一行代码就遵守。
+> 返工模式（用户说太土）：先诊断已有页面再改。
+
+1. **诊断 slop** — 读 `references/anti-slop.md`，逐项排查配色/布局/文案/动效/字体信号。用"删掉它用户会看不懂吗"判断哪些是纯噪音。
+2. **定调** — 读 `references/design-system.md`，产出 7 项设计系统（Pattern/Style/Colors/Typography/KeyEffects/Avoid/Checklist），写入项目 `DESIGN.md`。**已有设计系统就复用，不要另起一套。**
+3. **定优先级** — 结构层级 → 配色质感 → 状态完整 → 动效手感 → 字体排版。
+4. **选组件** — 每个要改的部件用工作流一检索 2–3 个候选，`show` 看摘要后挑选。按 `component-library.md` 移植规则：检查框架/样式/主题、映射 `--ux-*` token、保留样式隔离、改自适应尺寸、本地化文案、保留 MIT 署名。
+5. **补状态** — hover/focus/loading/success/error/disabled 六态齐全，明暗主题都正确。
+6. **验收** — 按 `anti-slop.md` 复查 slop 是否清除；有 Node 环境用 Playwright 真浏览器截图核对排版与交互；若装了 Impeccable/unslop 则调用其检测。最后过 `ui-refinement.md` 验收门槛。
+
+## 工作流三：任务完善
+
+详见 `references/task-completion.md`，五层验证：需求对齐 → 功能闭环 → 工程质量 → 体验细节 → 交付说明。
+
+- 逐条对照原始诉求，未实现的明确说明，不假装完成。
+- 报告模板：已完成（逐条）/ 改动文件 / 验证情况 / 运行方式。
+- 有可视成品时用文件展示能力呈现。
+- 同时做了 UI 精修：先跑需求+功能两层 → UI 精修 → 重跑全部五层回归。
+
+## 资源索引
+
+- `scripts/lucian.py` — 组件检索/下载（6 命令，零依赖）
+- `assets/catalog-en.tsv` — 480 组件离线目录快照
+- `references/preflight.md` — 任务前置：构思→搜先例→一次问到位→两次失败换路
+- `references/engineering-discipline.md` — mattpocock 工程纪律：对齐、反馈循环、小步、深模块
+- `references/mirrors.md` — 国内下载加速：先源站后镜像，5+ 候选探测切换，兜底手段
+- `references/component-library.md` — 库结构、编号索引、移植规则
+- `references/anti-slop.md` — 蓝紫塑料味信号清单、精确化表达、整改顺序、检测器
+- `references/design-system.md` — 设计系统定调、7 项模板、Token 规范、换肤四步
+- `references/toolchain.md` — 17 个开源库四步地图、黄金组合、与 480 库的互补
+- `references/ui-refinement.md` — 反"土"清单、场景→编号映射、验收门槛
+- `references/task-completion.md` — 五层验证、报告模板
+- `references/agent-presets.md` — dsh-claude-preset 执行效率层：行为前置、Plan Mode、上下文压缩（提速省 token 借鉴）
+- `references/dsh-context-plugins.md` — DSH 上下文/思考插件矩阵：IoT 思考提纯、live-compact 本机小切、weave 增量压缩、lcm 无损可恢复，如何取长补短与避坑
+- `references/lieflat-tone.md` — 去 AI 味（文字层）：520 万字语料研究、三层检测、A/B/C/H/X/F 分级、防过度改写；CC BY-NC 非商用
+- `references/video-digest.md` — 看视频能力：B站/抖音/YouTube/本地，省流抽帧+字幕互校+省 token
+
+## 硬性约束
+
+- **首次写 UI 主动套用全部规则**：用户说"写个页面"就触发，不等他提出"太土"。定调、反 slop、组件库、六态、验收全部前置到开工阶段（预防模式），唯一例外是发现相似先例必须询问用户。
+- **任何任务先跑工作流零**：构思→**先查 SkillHub 技能商店有无更方便的 skill**（无匹配再查 GitHub）→发现相似必须询问用户，一次问全，不挤牙膏，不擅自安装。
+- **技能商店优先**：SkillHub 已装并设为优先源；search/install/upgrade 优先用它，不可用或无匹配时回退并说明；安装必带 `--dir ~/.workbuddy/skills/`。
+- **前人栽树必问乘凉**：发现相似项目不得隐瞒、不得擅自整段搬运，必须先告知并询问。
+- **两次失败换思路**：同一问题 2 次无进展立即换路，仍不行如实报告，禁止原地反复徘徊。
+- **国内下载策略**：先试 GitHub 源站，失败换镜像，至少备 5 个候选并逐个探测，确保下载成功；镜像失效不放弃，走兜底手段。
+- 保留每个组件/复用代码顶部的 MIT/原协议署名注释，核对 license。
+- 不整库塞进项目，只移植需要的组件。
+- 不擅自为用户安装外部库；只在用户要求或环境已具备时推荐。
+- 报告时诚实列出未验证/未实现项，不夸大完成度。
+- 工具链星标数为视频发布时估值，引用时说明会变化。

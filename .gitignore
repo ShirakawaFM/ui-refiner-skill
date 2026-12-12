@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# WorkBuddy internals
+.workbuddy/
+
+# Temp / OS
+Thumbs.db
+desktop.ini
+*.tmp
+.DS_Store
+
+# Local test output
+video-digest-out/

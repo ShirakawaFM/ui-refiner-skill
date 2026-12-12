@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精修前 / 精修后</title>
+<style>
+:root{color-scheme:light;--page:#F4F2EE;--surface:#fff;--surface-2:#F5F3EF;--surface-3:#EAE7E1;--ink:#16151B;--ink-2:#57535F;--ink-3:#8E8A97;--line:rgba(22,21,27,.09);--line-2:rgba(22,21,27,.17);--accent:#5B4BD6;--accent-ink:#fff;--accent-soft:rgba(91,75,214,.10);--mint:#0F9C72;--shadow:rgba(40,30,80,.12);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.45,.64,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0A0B10;--surface:#14151D;--surface-2:#1B1C26;--surface-3:#252632;--ink:#F4F0E8;--ink-2:rgba(244,240,232,.68);--ink-3:rgba(244,240,232,.44);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);--accent:#A898F5;--accent-ink:#0B0C12;--accent-soft:rgba(168,152,245,.14);--mint:#7EE8C0;--shadow:rgba(0,0,0,.45)}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0A0B10;--surface:#14151D;--surface-2:#1B1C26;--surface-3:#252632;--ink:#F4F0E8;--ink-2:rgba(244,240,232,.68);--ink-3:rgba(244,240,232,.44);--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);--accent:#A898F5;--accent-ink:#0B0C12;--accent-soft:rgba(168,152,245,.14);--mint:#7EE8C0;--shadow:rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s var(--ease)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 56px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.bar h1{font-size:16px;font-weight:700;letter-spacing:-.01em;margin:0}
+.bar .sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+.btn{border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 13px;font-size:12px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line-2);border-radius:16px;overflow:hidden}
+.plabel{padding:10px 15px;font-size:12px;font-weight:700;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.before .plabel{background:#211a3d;color:#e8dcff}
+.after .plabel{background:var(--surface-2);color:var(--ink)}
+.plabel .tag{font-size:10px;font-weight:600;opacity:.75}
+.frame{padding:24px;min-height:600px}
+
+.before .frame{background:linear-gradient(150deg,#2b1b6b 0%,#1b2a7a 48%,#123f8c 100%);position:relative;overflow:hidden;color:#fff}
+.before .frame::before,.before .frame::after{content:"";position:absolute;border-radius:50%;filter:blur(48px);opacity:.75}
+.before .frame::before{width:260px;height:260px;background:#8b5cf6;top:-60px;right:-40px}
+.before .frame::after{width:220px;height:220px;background:#3b82f6;bottom:40px;left:-70px}
+.before .frame>*{position:relative;z-index:1}
+.b-emoji{font-size:26px}
+.b-title{font-size:27px;font-weight:800;margin:8px 0;background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.b-sub{font-size:13px;color:#c7d2fe;margin-bottom:18px}
+.b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px}
+.b-card{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:16px 12px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.b-icon{width:44px;height:44px;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;font-size:20px;background:linear-gradient(140deg,#f472b6,#a78bfa);box-shadow:0 8px 22px rgba(167,139,250,.6)}
+.b-card h4{font-size:13px;margin:0 0 4px}
+.b-card p{font-size:10.5px;color:#c7d2fe;line-height:1.5}
+.b-new{display:inline-block;font-size:9px;background:#f472b6;color:#fff;border-radius:999px;padding:2px 7px;margin-bottom:6px}
+.b-cta{display:inline-block;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;border:0;border-radius:999px;padding:12px 30px;font-size:13px;font-weight:700;box-shadow:0 8px 30px rgba(124,58,237,.7)}
+.b-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#a7f3d0;margin-top:16px}
+.b-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+
+.after .frame{background:var(--page);color:var(--ink)}
+.a-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.a-title{font-size:25px;line-height:1.22;letter-spacing:-.03em;font-weight:750;margin:7px 0 8px}
+.a-lead{font-size:13px;color:var(--ink-2);max-width:460px;margin-bottom:20px}
+.a-stat{display:flex;gap:26px;margin-bottom:22px}
+.a-stat .n{font-size:22px;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.a-stat .l{font-size:11px;color:var(--ink-3);margin-top:1px}
+.a-cta{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 22px;font-size:13px;font-weight:650;cursor:pointer;font-family:inherit;transition:transform .25s var(--spring),filter .2s var(--ease)}
+.a-cta:hover{filter:brightness(1.08)}
+.a-cta:active{transform:scale(.96)}
+.a-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.a-cta.success{background:var(--mint)}
+.a-divider{height:1px;background:var(--line);margin:22px 0}
+.a-label{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase}
+.u015{position:relative;width:100%;max-width:400px}
+.u015-grp{position:relative;display:flex;flex-direction:column;gap:10px}
+.u015-frame{position:absolute;left:0;right:0;top:0;height:0;border-radius:14px;pointer-events:none;box-shadow:0 0 0 2px var(--accent),0 14px 28px -18px color-mix(in srgb,var(--accent) 60%,transparent);transition:top .55s var(--spring),height .55s var(--spring)}
+.u015-opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;border:0;border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;box-shadow:0 0 0 1px var(--line);transition:transform .4s var(--spring),box-shadow .3s var(--ease);cursor:pointer;font-family:inherit}
+.u015-opt:hover{box-shadow:0 0 0 1px var(--line-2)}
+.u015-opt:active{transform:scale(.985)}
+.u015-opt:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.u015-dot{position:relative;width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2);transition:box-shadow .3s var(--ease)}
+.u015-dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .45s var(--spring)}
+.u015-opt[aria-checked=true] .u015-dot{box-shadow:inset 0 0 0 2px var(--accent)}
+.u015-opt[aria-checked=true] .u015-dot::after{transform:scale(1)}
+.u015-ic{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--g)}
+.u015-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.u015-txt{flex:1;min-width:0}
+.u015-txt b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.u015-txt small{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3)}
+.u015-price{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-3);transition:color .35s var(--ease)}
+.u015-price b{display:block;font-size:15px;font-weight:750;letter-spacing:-.02em}
+.u015-price small{font-size:10.5px}
+.u015-opt[aria-checked=true] .u015-price{color:var(--ink)}
+.u015-cta{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0;font-size:12px;color:var(--ink-2)}
+.u015-cta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.attrib{font-size:9.5px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){*{animation:.001ms!important;transition:.001ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+  <div><h1>精修前 / 精修后</h1><div class="sub">同一张页面，两个版本 · 点击右上角切换明暗主题</div></div>
+  <button class="btn" id="themeBtn" aria-label="切换明暗主题">◐ 切换明暗主题</button>
+</div>
+
+<div class="grid">
+
+<div class="panel before">
+  <div class="plabel"><span>修改前 · 默认 AI 生成</span><span class="tag">紫蓝渐变 / 三等宽卡片 / Emoji 徽章 / 发光</span></div>
+  <div class="frame">
+    <div class="b-emoji">🚀</div>
+    <div class="b-title">Welcome to AI SuperHub!</div>
+    <p class="b-sub">Manage all your AI models with magic! ✨</p>
+    <div class="b-grid">
+      <div class="b-card"><span class="b-new">New ✨</span><div class="b-icon">💡</div><h4>Smart Insights</h4><p>Empower your workflow with cutting-edge AI capabilities.</p></div>
+      <div class="b-card"><span class="b-new">New ✨</span><div class="b-icon">⚡</div><h4>Lightning Fast</h4><p>Unlock the power of next-generation performance.</p></div>
+      <div class="b-card"><span class="b-new">New ✨</span><div class="b-icon">🎯</div><h4>Seamless Sync</h4><p>Transform the way you collaborate and create.</p></div>
+    </div>
+    <button class="b-cta">Get Started Now →</button>
+    <div class="b-live"><span class="b-dot"></span> All systems operational · 99.9% uptime</div>
+  </div>
+</div>
+
+<div class="panel after">
+  <div class="plabel"><span>修改后 · ui-refiner 精修</span><span class="tag">设计系统定调 / 真实组件移植 / 六态 / 双主题</span></div>
+  <div class="frame">
+    <div class="a-eyebrow">模型控制台 / 概览</div>
+    <h2 class="a-title">12 个模型的价格与额度，<br>收进一张表</h2>
+    <p class="a-lead">切换方案即刻看到月费变化，无需刷新。数据来自账户实时用量。</p>
+    <div class="a-stat">
+      <div><div class="n">12</div><div class="l">接入模型</div></div>
+      <div><div class="n">¥ 348</div><div class="l">本月支出</div></div>
+      <div><div class="n">84%</div><div class="l">额度可用</div></div>
+    </div>
+    <button class="a-cta" id="primaryCta">查看用量明细</button>
+    <div class="a-divider"></div>
+    <div class="a-label">选择方案 · 组件 #015</div>
+    <div class="ux u015" id="planDemo">
+      <div class="u015-grp" role="radiogroup" aria-label="方案">
+        <span class="u015-frame" aria-hidden="true"></span>
+        <button class="u015-opt" type="button" role="radio" aria-checked="false" data-p="0" data-name="个人版">
+          <span class="u015-dot" aria-hidden="true"></span>
+          <span class="u015-ic" style="--g:linear-gradient(140deg,#B5B2BD,#8E8A97)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>
+          <span class="u015-txt"><b>个人版</b><small>最多 3 个项目</small></span>
+          <span class="u015-price"><b>免费</b><small>&nbsp;</small></span>
+        </button>
+        <button class="u015-opt" type="button" role="radio" aria-checked="true" data-p="98" data-name="专业版">
+          <span class="u015-dot" aria-hidden="true"></span>
+          <span class="u015-ic" style="--g:linear-gradient(140deg,#8B6CFF,#5B8CFF)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></span>
+          <span class="u015-txt"><b>专业版</b><small>不限项目 · 版本历史</small></span>
+          <span class="u015-price"><b>¥98</b><small>/ 月</small></span>
+        </button>
+        <button class="u015-opt" type="button" role="radio" aria-checked="false" data-p="248" data-name="团队版">
+          <span class="u015-dot" aria-hidden="true"></span>
+          <span class="u015-ic" style="--g:linear-gradient(140deg,#22C3A6,#0EA5E9)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 15c2.6-.3 5 .9 6 4"/></svg></span>
+          <span class="u015-txt"><b>团队版</b><small>10 成员 · 角色管理</small></span>
+          <span class="u015-price"><b>¥248</b><small>/ 月</small></span>
+        </button>
+      </div>
+      <p class="u015-cta" aria-live="polite"><span class="u015-sel">专业版</span><b class="u015-sum">¥98 / 月</b></p>
+    </div>
+    <p class="attrib">组件来源：Lucian UX/UI Prompt #015 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#015 — 已改自适应尺寸、本地化文案、映射主题 token。</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn'),root=document.documentElement;
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    var dark=cur==='dark'||(!cur&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+    btn.textContent=dark?'◑ 切到暗色':'◐ 切到亮色';
+  });
+})();
+(function(){
+  var root=document.getElementById('planDemo');
+  var opts=[].slice.call(root.querySelectorAll('.u015-opt'));
+  var frame=root.querySelector('.u015-frame'),sel=root.querySelector('.u015-sel'),sum=root.querySelector('.u015-sum');
+  function place(o){frame.style.top=o.offsetTop+'px';frame.style.height=o.offsetHeight+'px';}
+  function choose(o,focus){
+    opts.forEach(function(x){var on=x===o;x.setAttribute('aria-checked',String(on));x.tabIndex=on?0:-1;});
+    place(o);
+    var p=+o.dataset.p;
+    sel.textContent=o.dataset.name;
+    sum.textContent=p?'¥'+p+' / 月':'免费';
+    if(focus)o.focus();
+  }
+  opts.forEach(function(o,i){
+    o.addEventListener('click',function(){choose(o);});
+    o.addEventListener('keydown',function(e){
+      var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;
+      if(d){e.preventDefault();choose(opts[(i+d+opts.length)%opts.length],true);}
+    });
+  });
+  frame.style.transition='none';choose(opts[1]);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){frame.style.transition='';});});
+  window.addEventListener('resize',function(){place(root.querySelector('[aria-checked="true"]'));});
+})();
+(function(){
+  var b=document.getElementById('primaryCta');
+  b.addEventListener('click',function(){
+    if(b.dataset.busy)return;
+    b.dataset.busy='1';b.textContent='加载中…';
+    setTimeout(function(){
+      b.classList.add('success');b.textContent='✓ 已打开用量明细';
+      setTimeout(function(){b.classList.remove('success');b.textContent='查看用量明细';delete b.dataset.busy;},1800);
+    },900);
+  });
+})();
+</script>
+</body>
+</html>
