@@ -68,6 +68,7 @@ references/toolchain.md           17 个开源库四步地图、黄金组合、�
 references/ui-refinement.md       反"土"清单、场景→编号映射、验收门槛
 references/task-completion.md     五层验证、报告模板
 references/agent-presets.md       dsh-claude-preset 执行效率实践
+references/ai-mastery-mindset.md  Matt 与土豆姐核心思想：放大器/信任倒金字塔/验证闭环/pstack
 references/lieflat-tone.md        去 AI 味（文字层）研究与分级
 references/copy-blacklist.md      中英文 AI 废话黑名单 + 逐条替换对照表
 references/humanizer-prose.md     26 模式结构化改写 + 事实核对 + 声音匹配（英文长文）
@@ -94,6 +95,7 @@ demo/ui-refiner-demo.html         精修前后同页对比（Before/After）
 | 去 AI 味文字层规则 | lieflat-less-ai-tone | **CC BY-NC 4.0** | **非商业使用**；商用需向原作者购买授权；引用须署名 |
 | 图表参数/文案对照表/Figma 映射/精简 Prompt | chris-skills (de-ai-ui, 吴哲轩Chris) | MIT © 2026 吴哲轩Chris | 保留署名；不得重新授权原作者内容 |
 | 26 模式结构化改写流程 | blader/humanizer | MIT © blader | 保留署名；规则源自 Wikipedia:Signs of AI writing；英文词表不适用于中文 |
+| AI 工程思想（放大器/倒金字塔/验证闭环） | mattpocock/skills + Lauren Tan(poteto)/pstack | 见各原仓库 | 引用注明出处；PR/token 数字为作者自述非独立验证 |
 | 设计质检规则 | Impeccable | Apache 2.0 | 保留署名 |
 | 页面去 slop 规则 | unslop | CC BY 4.0 | 署名 + 链接回原仓库 |
 | 大厂设计规范思路 | awesome-design-md | MIT | 保留署名 |
