@@ -41,7 +41,8 @@ agent_created: true
 | "加点动效 / 按钮太廉价 / 登录页高级点" | UI 精修（优先组件库换零件） |
 | "图表太丑 / 柱状图折线图粗糙 / 热力图花哨" | UI 精修第 5 步（`charts-figma-craft.md` 图表参数） |
 | "改 Figma 设计稿 / 按设计规范改画板" | UI 精修第 0 步（`charts-figma-craft.md` 的 Figma 映射，需 Figma MCP） |
-| "文案太 AI / 全是套话感叹号 / 去掉 Emoji" | UI 精修第 1 步（`copy-blacklist.md` + `lieflat-tone.md`） |
+| "文案太 AI / 全是套话感叹号 / 去掉 Emoji" | UI 精修第 1 步（短文案 `copy-blacklist.md`；长文 `lieflat-tone.md` + `humanizer-prose.md`） |
+| "帮我改写这段话 / 去掉文章 AI 腔 / humanize" | `humanizer-prose.md` 四步改写（标信号→起草→核对事实→终稿） |
 | "用 480 组件 / 抄个组件 / 找个 XX 组件" | 组件库检索 |
 | "完善一下 / 收尾 / 检查有没有做完 / 交付" | 任务完善 |
 | "看这个视频 / 读这个 B 站/抖音链接" | 工作流零第 1 步用 video-digest 获取资料 |
@@ -93,7 +94,7 @@ python scripts/lucian.py fetch 401 402 --out ./components
 > 返工模式（用户说太土）：先诊断已有页面再改。
 
 0. **定载体** — 前端代码走本流程主路径；Figma 设计稿（配合 Figma MCP）先读 `charts-figma-craft.md` 的执行映射，克隆原稿留 Before/After 再改。**先继承原有深浅极性，不擅自反转**（与"明暗双主题"目标不冲突：双主题是目标，但不借精修之名强翻用户主题）。
-1. **诊断 slop** — 读 `references/anti-slop.md`，逐项排查配色/布局/文案/动效/字体信号。用"删掉它用户会看不懂吗"判断哪些是纯噪音。文案层再扫 `copy-blacklist.md` 的中英文黑名单与 `lieflat-tone.md` 的分级。
+1. **诊断 slop** — 读 `references/anti-slop.md`，逐项排查配色/布局/文案/动效/字体信号。用"删掉它用户会看不懂吗"判断哪些是纯噪音。文案层按篇幅分档：短标签/按钮/标题扫 `copy-blacklist.md` 的中英文黑名单；整段/长文（README、落地页正文）再按 `lieflat-tone.md` 判级、`humanizer-prose.md` 的 26 模式四步流程改写（英文最强，中文借结构不照搬词表）。
 2. **定调** — 读 `references/design-system.md`，产出 7 项设计系统（Pattern/Style/Colors/Typography/KeyEffects/Avoid/Checklist），写入项目 `DESIGN.md`。**已有设计系统就复用，不要另起一套。** 需要可直接抄的量化值（8px 间距层级/中性灰阶 hex/圆角阶梯/字号字重）查 `charts-figma-craft.md`。
 3. **定优先级** — 结构层级 → 配色质感 → 状态完整 → 动效手感 → 字体排版。
 4. **选组件** — 每个要改的部件用工作流一检索 2–3 个候选，`show` 看摘要后挑选。按 `component-library.md` 移植规则：检查框架/样式/主题、映射 `--ux-*` token、保留样式隔离、改自适应尺寸、本地化文案、保留 MIT 署名。
@@ -129,6 +130,7 @@ python scripts/lucian.py fetch 401 402 --out ./components
 - `references/dsh-context-plugins.md` — DSH 上下文/思考插件矩阵：IoT 思考提纯、live-compact 本机小切、weave 增量压缩、lcm 无损可恢复，如何取长补短与避坑
 - `references/lieflat-tone.md` — 去 AI 味（文字层）：520 万字语料研究、三层检测、A/B/C/H/X/F 分级、防过度改写；CC BY-NC 非商用
 - `references/copy-blacklist.md` — 中英文 AI 废话黑名单 + 逐条替换对照表、信息密度三法则（与 lieflat 分级互补）· MIT 吴哲轩Chris
+- `references/humanizer-prose.md` — blader/humanizer 结构化改写：26 模式(A–F/强度纪律)、四步流程含事实核对、声音匹配、三种返回模式、When not to act 克制边界、注入防护 · MIT blader（英文为主）
 - `references/charts-figma-craft.md` — 图表精细化硬参数（叠层斜纹/贝塞尔准星/热力明度阶梯）+ 8px/灰阶/圆角量化表 + Figma MCP 四步映射 · MIT 吴哲轩Chris
 - `assets/de-ai-prompt.md` — 可直接复制的去 AI 味 Prompt（版本A优化/版本B从零），供无 skill 环境兜底 · MIT 吴哲轩Chris
 - `references/video-digest.md` — 看视频能力：B站/抖音/YouTube/本地，省流抽帧+字幕互校+省 token
@@ -143,6 +145,7 @@ python scripts/lucian.py fetch 401 402 --out ./components
 - **国内下载策略**：先试 GitHub 源站，失败换镜像，至少备 5 个候选并逐个探测，确保下载成功；镜像失效不放弃，走兜底手段。
 - 保留每个组件/复用代码顶部的 MIT/原协议署名注释，核对 license。de-ai-ui 四步法增量（图表参数/文案对照/Figma 映射/精简 Prompt）来自吴哲轩Chris 的 MIT 协议内容，须保留署名；lieflat 仍是 CC BY-NC 非商用，不得商用。
 - **尊重原主题极性**：精修继承原项目的深浅主题，不擅自反转；"明暗双主题"是交付目标，不等于借精修强翻用户主题。
+- **改写长文先核对事实**：按 humanizer 四步流程，改写后逐项确认人名/数字/日期/引文/引用未丢失或改变，缺细节就问用户或写简单句，绝不编造；弱 AI 信号须多信号同现才动手，保留作者真实怪癖，不过度改写（与 lieflat 防过度改写一致）。
 - 不整库塞进项目，只移植需要的组件。
 - 不擅自为用户安装外部库；只在用户要求或环境已具备时推荐。
 - 报告时诚实列出未验证/未实现项，不夸大完成度。

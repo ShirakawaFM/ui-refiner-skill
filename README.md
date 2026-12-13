@@ -70,6 +70,7 @@ references/task-completion.md     五层验证、报告模板
 references/agent-presets.md       dsh-claude-preset 执行效率实践
 references/lieflat-tone.md        去 AI 味（文字层）研究与分级
 references/copy-blacklist.md      中英文 AI 废话黑名单 + 逐条替换对照表
+references/humanizer-prose.md     26 模式结构化改写 + 事实核对 + 声音匹配（英文长文）
 references/charts-figma-craft.md  图表精细化参数 + 8px/灰阶量化表 + Figma 映射
 assets/de-ai-prompt.md            可直接复制的去 AI 味 Prompt（无 skill 环境兜底）
 references/video-digest.md        看视频能力：B站/抖音/YouTube/本地
@@ -92,6 +93,7 @@ demo/ui-refiner-demo.html         精修前后同页对比（Before/After）
 | 480 组件目录/代码 | Lucian UX/UI Prompt | MIT © 2026 Seokwoooo | 复制组件须保留顶部一行署名注释 |
 | 去 AI 味文字层规则 | lieflat-less-ai-tone | **CC BY-NC 4.0** | **非商业使用**；商用需向原作者购买授权；引用须署名 |
 | 图表参数/文案对照表/Figma 映射/精简 Prompt | chris-skills (de-ai-ui, 吴哲轩Chris) | MIT © 2026 吴哲轩Chris | 保留署名；不得重新授权原作者内容 |
+| 26 模式结构化改写流程 | blader/humanizer | MIT © blader | 保留署名；规则源自 Wikipedia:Signs of AI writing；英文词表不适用于中文 |
 | 设计质检规则 | Impeccable | Apache 2.0 | 保留署名 |
 | 页面去 slop 规则 | unslop | CC BY 4.0 | 署名 + 链接回原仓库 |
 | 大厂设计规范思路 | awesome-design-md | MIT | 保留署名 |
