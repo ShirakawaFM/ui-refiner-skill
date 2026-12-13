@@ -69,6 +69,9 @@ references/ui-refinement.md       反"土"清单、场景→编号映射、验�
 references/task-completion.md     五层验证、报告模板
 references/agent-presets.md       dsh-claude-preset 执行效率实践
 references/lieflat-tone.md        去 AI 味（文字层）研究与分级
+references/copy-blacklist.md      中英文 AI 废话黑名单 + 逐条替换对照表
+references/charts-figma-craft.md  图表精细化参数 + 8px/灰阶量化表 + Figma 映射
+assets/de-ai-prompt.md            可直接复制的去 AI 味 Prompt（无 skill 环境兜底）
 references/video-digest.md        看视频能力：B站/抖音/YouTube/本地
 references/dsh-context-plugins.md DSH 上下文/思考插件矩阵
 demo/ui-refiner-demo.html         精修前后同页对比（Before/After）
@@ -76,7 +79,7 @@ demo/ui-refiner-demo.html         精修前后同页对比（Before/After）
 
 ## 演示
 
-`demo/ui-refiner-demo.html` 是同一张页面的两个版本：左边故意堆满 AI 味信号（紫蓝渐变、三等宽卡片、Emoji 徽章、发光），右边是应用本 skill 逐项整改后的版本，移植了真实的 `Lucian #015` 方案卡组件。自包含单文件，无外部资源依赖，可切换明暗主题。
+`demo/ui-refiner-demo.html` 是**同一个订阅功能（周期切换 / 方案选择 / 实时价格 / 订阅状态流转 / 键盘操作）的两种 UI**：左边是默认 AI 生成观感（紫蓝渐变、三等宽卡片、Emoji 徽章、发光），右边是应用本 skill 逐项精修后的版本（中性色 + 单主色 + 细描边 + 组件 #015 交互）。两版共用同一份数据与逻辑，操作任一侧另一侧同步——证明精修只改外观、功能完整保留。自包含单文件，无外部依赖，可切换明暗主题。
 
 ## 许可与署名（重要）
 
@@ -88,6 +91,7 @@ demo/ui-refiner-demo.html         精修前后同页对比（Before/After）
 | --- | --- | --- | --- |
 | 480 组件目录/代码 | Lucian UX/UI Prompt | MIT © 2026 Seokwoooo | 复制组件须保留顶部一行署名注释 |
 | 去 AI 味文字层规则 | lieflat-less-ai-tone | **CC BY-NC 4.0** | **非商业使用**；商用需向原作者购买授权；引用须署名 |
+| 图表参数/文案对照表/Figma 映射/精简 Prompt | chris-skills (de-ai-ui, 吴哲轩Chris) | MIT © 2026 吴哲轩Chris | 保留署名；不得重新授权原作者内容 |
 | 设计质检规则 | Impeccable | Apache 2.0 | 保留署名 |
 | 页面去 slop 规则 | unslop | CC BY 4.0 | 署名 + 链接回原仓库 |
 | 大厂设计规范思路 | awesome-design-md | MIT | 保留署名 |

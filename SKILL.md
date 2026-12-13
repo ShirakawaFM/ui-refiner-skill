@@ -13,7 +13,7 @@ agent_created: true
 内建三路互补能力：
 - **前置层** — 开工前先构思、去 GitHub 找相似先例、一次问到位，避免重造轮子和反复打扰用户（mattpocock 工程纪律 + GitHub 学霸大脑）。
 - **零件层** — 480 个免费交互组件（Lucian UX/UI Prompt，MIT），中文检索、离线目录、在线下载源码，直接移植。
-- **规矩层** — 反"塑料味"清单、设计系统定调、17 库工具链地图、浏览器验收，解决"一眼 AI"的病根。
+- **规矩层** — 反"塑料味"清单、设计系统定调、17 库工具链地图、浏览器验收，解决"一眼 AI"的病根；另有图表精细化硬参数、中英文文案黑名单逐条替换、Figma 设计稿执行映射（de-ai-ui 四步法增量）。
 
 四大工作流：任务前置（工作流零）→ 组件检索 → UI 精修 → 任务完善。下载走 mirrors.md 的镜像备份策略，保证国内速度。
 
@@ -39,6 +39,9 @@ agent_created: true
 | "写个页面 / 做网页 / 做个网站 / landing page / 写个前端 / 做个界面" | **首次写 UI：主动套用全部规则（预防模式）**，见上节 |
 | "页面太土 / 一眼AI / 蓝紫塑料味 / 没设计感 / 洗掉AI味" | UI 精修（返工模式：先反 slop 诊断，再定调） |
 | "加点动效 / 按钮太廉价 / 登录页高级点" | UI 精修（优先组件库换零件） |
+| "图表太丑 / 柱状图折线图粗糙 / 热力图花哨" | UI 精修第 5 步（`charts-figma-craft.md` 图表参数） |
+| "改 Figma 设计稿 / 按设计规范改画板" | UI 精修第 0 步（`charts-figma-craft.md` 的 Figma 映射，需 Figma MCP） |
+| "文案太 AI / 全是套话感叹号 / 去掉 Emoji" | UI 精修第 1 步（`copy-blacklist.md` + `lieflat-tone.md`） |
 | "用 480 组件 / 抄个组件 / 找个 XX 组件" | 组件库检索 |
 | "完善一下 / 收尾 / 检查有没有做完 / 交付" | 任务完善 |
 | "看这个视频 / 读这个 B 站/抖音链接" | 工作流零第 1 步用 video-digest 获取资料 |
@@ -89,12 +92,16 @@ python scripts/lucian.py fetch 401 402 --out ./components
 > 预防模式（首次写 UI）：跳过"诊断已有页面"，直接把下面的规则当开工红线，从第一行代码就遵守。
 > 返工模式（用户说太土）：先诊断已有页面再改。
 
-1. **诊断 slop** — 读 `references/anti-slop.md`，逐项排查配色/布局/文案/动效/字体信号。用"删掉它用户会看不懂吗"判断哪些是纯噪音。
-2. **定调** — 读 `references/design-system.md`，产出 7 项设计系统（Pattern/Style/Colors/Typography/KeyEffects/Avoid/Checklist），写入项目 `DESIGN.md`。**已有设计系统就复用，不要另起一套。**
+0. **定载体** — 前端代码走本流程主路径；Figma 设计稿（配合 Figma MCP）先读 `charts-figma-craft.md` 的执行映射，克隆原稿留 Before/After 再改。**先继承原有深浅极性，不擅自反转**（与"明暗双主题"目标不冲突：双主题是目标，但不借精修之名强翻用户主题）。
+1. **诊断 slop** — 读 `references/anti-slop.md`，逐项排查配色/布局/文案/动效/字体信号。用"删掉它用户会看不懂吗"判断哪些是纯噪音。文案层再扫 `copy-blacklist.md` 的中英文黑名单与 `lieflat-tone.md` 的分级。
+2. **定调** — 读 `references/design-system.md`，产出 7 项设计系统（Pattern/Style/Colors/Typography/KeyEffects/Avoid/Checklist），写入项目 `DESIGN.md`。**已有设计系统就复用，不要另起一套。** 需要可直接抄的量化值（8px 间距层级/中性灰阶 hex/圆角阶梯/字号字重）查 `charts-figma-craft.md`。
 3. **定优先级** — 结构层级 → 配色质感 → 状态完整 → 动效手感 → 字体排版。
 4. **选组件** — 每个要改的部件用工作流一检索 2–3 个候选，`show` 看摘要后挑选。按 `component-library.md` 移植规则：检查框架/样式/主题、映射 `--ux-*` token、保留样式隔离、改自适应尺寸、本地化文案、保留 MIT 署名。
-5. **补状态** — hover/focus/loading/success/error/disabled 六态齐全，明暗主题都正确。
-6. **验收** — 按 `anti-slop.md` 复查 slop 是否清除；有 Node 环境用 Playwright 真浏览器截图核对排版与交互；若装了 Impeccable/unslop 则调用其检测。最后过 `ui-refinement.md` 验收门槛。
+5. **精修图表** — 若页面含数据图表，按 `charts-figma-craft.md` 改：柱状图叠层/45° 斜纹、折线平滑贝塞尔+垂直准星、热力图单主色明度阶梯、图例用真实区间数字。这是默认粗糙皮肤的高发区。
+6. **补状态** — hover/focus/loading/success/error/disabled 六态齐全，明暗主题都正确；所有 KPI/金额/表格数字开 `tabular-nums`。
+7. **验收** — 按 `anti-slop.md` 复查 slop；有 Node 环境用 Playwright 真浏览器截图核对；装了 Impeccable/unslop 则调用其检测。最后过 `ui-refinement.md` 验收门槛 + `charts-figma-craft.md` 的图表追加项。
+
+> 无法加载 skill 的环境（如纯对话 AI 工具）：直接给用户 `assets/de-ai-prompt.md` 的版本 A（优化已有）/版本 B（从零生成），复制即用。
 
 ## 工作流三：任务完善
 
@@ -121,6 +128,9 @@ python scripts/lucian.py fetch 401 402 --out ./components
 - `references/agent-presets.md` — dsh-claude-preset 执行效率层：行为前置、Plan Mode、上下文压缩（提速省 token 借鉴）
 - `references/dsh-context-plugins.md` — DSH 上下文/思考插件矩阵：IoT 思考提纯、live-compact 本机小切、weave 增量压缩、lcm 无损可恢复，如何取长补短与避坑
 - `references/lieflat-tone.md` — 去 AI 味（文字层）：520 万字语料研究、三层检测、A/B/C/H/X/F 分级、防过度改写；CC BY-NC 非商用
+- `references/copy-blacklist.md` — 中英文 AI 废话黑名单 + 逐条替换对照表、信息密度三法则（与 lieflat 分级互补）· MIT 吴哲轩Chris
+- `references/charts-figma-craft.md` — 图表精细化硬参数（叠层斜纹/贝塞尔准星/热力明度阶梯）+ 8px/灰阶/圆角量化表 + Figma MCP 四步映射 · MIT 吴哲轩Chris
+- `assets/de-ai-prompt.md` — 可直接复制的去 AI 味 Prompt（版本A优化/版本B从零），供无 skill 环境兜底 · MIT 吴哲轩Chris
 - `references/video-digest.md` — 看视频能力：B站/抖音/YouTube/本地，省流抽帧+字幕互校+省 token
 
 ## 硬性约束
@@ -131,7 +141,8 @@ python scripts/lucian.py fetch 401 402 --out ./components
 - **前人栽树必问乘凉**：发现相似项目不得隐瞒、不得擅自整段搬运，必须先告知并询问。
 - **两次失败换思路**：同一问题 2 次无进展立即换路，仍不行如实报告，禁止原地反复徘徊。
 - **国内下载策略**：先试 GitHub 源站，失败换镜像，至少备 5 个候选并逐个探测，确保下载成功；镜像失效不放弃，走兜底手段。
-- 保留每个组件/复用代码顶部的 MIT/原协议署名注释，核对 license。
+- 保留每个组件/复用代码顶部的 MIT/原协议署名注释，核对 license。de-ai-ui 四步法增量（图表参数/文案对照/Figma 映射/精简 Prompt）来自吴哲轩Chris 的 MIT 协议内容，须保留署名；lieflat 仍是 CC BY-NC 非商用，不得商用。
+- **尊重原主题极性**：精修继承原项目的深浅主题，不擅自反转；"明暗双主题"是交付目标，不等于借精修强翻用户主题。
 - 不整库塞进项目，只移植需要的组件。
 - 不擅自为用户安装外部库；只在用户要求或环境已具备时推荐。
 - 报告时诚实列出未验证/未实现项，不夸大完成度。
