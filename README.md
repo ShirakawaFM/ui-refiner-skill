@@ -1,6 +1,14 @@
-# ui-refiner skill
+<div align="center">
 
-一个 WorkBuddy 用户级 skill：**精修 AI 生成的页面并完善任务交付**，并在**首次编写任何 UI 页面时主动套用全部规则**（无需用户先说"太土"）。
+<img src=".github/media/cover.svg" width="100%" alt="UI Refiner · Audit / Refine / Review" />
+
+**给 WorkBuddy 的界面精修工具。先看同一个订阅页的两种设计，再从 480 个组件里挑选合适的交互。**
+
+[演示](#演示)　 · 　[安装](#安装)　 · 　[四大工作流](#四大工作流)
+
+</div>
+
+[打开演示源码](demo/ui-refiner-demo.html) · 下载后用浏览器打开，左右两版共用同一份数据，可以同步操作。
 
 它把三路资源拼成一条完整工作流：
 
@@ -120,3 +128,5 @@ demo/ui-refiner-demo.html         精修前后同页对比（Before/After）
 - 这是一套**方法论与检索工具**，不内置安装任何外部库；外部 skill/npm 包只在用户明确要求或环境已具备时推荐。
 - 文中星标数为资料查询时的快照，会变化，以仓库实时为准。
 - 引用视频与开源项目结论时注明来源，不夸大完成度，未验证项如实说明。
+
+<img src=".github/media/signature.svg" width="100%" alt="ShirakawaFM" />
