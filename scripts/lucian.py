@@ -26,7 +26,6 @@ Licensing: keep the one-line credit comment at the top of every copied element.
 """
 
 import argparse
-import csv
 import os
 import sys
 import urllib.error
@@ -98,7 +97,7 @@ def load_catalog():
             if line.startswith("#") or not line.strip():
                 continue
             parts = line.rstrip("\n").split("\t")
-            if len(parts) < 8:
+            if len(parts) < 8 or parts[:2] == ["id", "cat"]:
                 continue
             rows.append({
                 "id": parts[0], "cat": parts[1], "category": parts[2],
@@ -132,11 +131,11 @@ def cmd_cats(_args):
 
 
 def _terms(query):
-    terms = [query.lower()]
+    words = set(query.lower().split())
     for zh, en in ZH_MAP.items():
-        if zh in query:
-            terms.append(en.lower())
-    return terms
+        if zh in query or (zh == "AI" and "ai" in words):
+            words.update(en.lower().split())
+    return {word for word in words if len(word) >= 2}
 
 
 def cmd_search(args):
@@ -150,16 +149,13 @@ def cmd_search(args):
         tags = r["tags"].lower()
         summary = r["summary"].lower()
         score = 0
-        for t in terms:
-            for word in set(t.split()):
-                if len(word) < 2:
-                    continue
-                if word in title:
-                    score += 3
-                if word in tags:
-                    score += 2
-                if word in summary:
-                    score += 1
+        for word in terms:
+            if word in title:
+                score += 3
+            if word in tags:
+                score += 2
+            if word in summary:
+                score += 1
         if score > 0:
             scored.append((score, r))
     scored.sort(key=lambda x: (-x[0], x[1]["id"]))
@@ -228,11 +224,15 @@ def cmd_fetch(args):
     outdir = os.path.abspath(args.out)
     os.makedirs(outdir, exist_ok=True)
     ok = []
+    seen = set()
     for ident in args.ids:
         r = _find(rows, ident)
         if not r:
             _out("SKIP: '%s' not found" % ident)
             continue
+        if r["id"] in seen:
+            continue
+        seen.add(r["id"])
         code = fetch_url("%s/e/%s.txt" % (API, r["id"]))
         path = os.path.join(outdir, "%s-%s.html" % (r["id"], r["title"].lower().replace(" ", "-").replace("/", "-")))
         with open(path, "w", encoding="utf-8") as f:
